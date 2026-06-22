@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/Layout.astro";
+import Nav from "../components/nav.astro";
+import Hero from "../components/hero.astro";
+import SobreMi from "../components/sobremi.astro";
+import Proyectos from "../components/proyectos.astro";
+import Contacto from "../components/contactos.astro";
+import Footer from "../components/footer.astro";
+---
+
+<BaseLayout title="Gode | Desarrollador Full Stack">
+	<Nav />
+
+	<main>
+		<Hero />
+		<SobreMi />
+		<Proyectos />
+		<Contacto />
+	</main>
+
+	<Footer />
+</BaseLayout>
