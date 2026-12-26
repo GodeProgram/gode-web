@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio } from '../data/sitio';
+---
+
+<Base titulo="Política de privacidad | Gode" descripcion="Qué datos recoge gode.es, para qué se usan y cómo pedir que se borren.">
+  <section class="legal">
+    <div class="ancho">
+      <h1>Política de privacidad</h1>
+      <p>Esta web solo recoge los datos que escribes en el formulario de contacto. No usa cookies ni herramientas de analítica.</p>
+      <h2>Responsable</h2>
+      <p>Gode, titular de gode.es. Contacto: <a href={`mailto:${sitio.email}`}>{sitio.email}</a>.</p>
+      <h2>Qué datos y para qué</h2>
+      <p>Tu nombre, tu correo y tu mensaje, únicamente para leer tu consulta y responderte. La base legal es tu consentimiento al enviar el formulario.</p>
+      <h2>Quién interviene</h2>
+      <ul>
+        <li><a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a> recibe el formulario y me lo reenvía por correo.</li>
+        <li><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel</a> aloja la web y puede tratar datos técnicos, como tu dirección IP, para servirla.</li>
+      </ul>
+      <p>Estos servicios pueden tratar datos fuera del Espacio Económico Europeo. No vendo tus datos ni los cedo a nadie más.</p>
+      <h2>Cuánto tiempo</h2>
+      <p>Conservo los mensajes el tiempo necesario para atender tu consulta. Puedes pedirme que los borre antes.</p>
+      <h2>Tus derechos</h2>
+      <p>Puedes retirar tu consentimiento y pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos escribiendo a <a href={`mailto:${sitio.email}`}>{sitio.email}</a>. Si crees que no los he tratado bien, puedes reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
+    </div>
+  </section>
+</Base>

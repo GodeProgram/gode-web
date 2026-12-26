@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/global.css';
+import { sitio } from '../data/sitio';
+
+interface Props { titulo?: string; descripcion?: string; indexar?: boolean }
+const { titulo = sitio.titulo, descripcion = sitio.descripcion, indexar = true } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const portada = new URL('/og.png', Astro.site).href;
+const enPortada = Astro.url.pathname === '/';
+const persona = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: sitio.nombre,
+  url: Astro.site!.href,
+  jobTitle: 'Desarrollador full stack',
+  email: `mailto:${sitio.email}`,
+  sameAs: [sitio.github],
+});
+const enlaces = [
+  { id: 'proyectos', texto: 'Proyectos' },
+  { id: 'sobre-mi', texto: 'Sobre mí' },
+  { id: 'contacto', texto: 'Contacto' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#06142c" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={portada} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gode, desarrollador full stack, junto a sus proyectos Flow y Naviweb" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {enPortada && <script is:inline type="application/ld+json" set:html={persona} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <nav class="ancho" aria-label="Navegación principal">
+        <a class="marca" href="/">Gode<span>.</span></a>
+        <ul>
+          {enlaces.map((e) => <li><a href={enPortada ? `#${e.id}` : `/#${e.id}`} data-seccion={e.id}>{e.texto}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <footer class="pie">
+      <div class="ancho">
+        <p>© {new Date().getFullYear()} Gode. Hecho con Astro.</p>
+        <ul>
+          <li><a href="/privacidad/">Privacidad</a></li>
+          <li><a href="#contenido">Volver arriba</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

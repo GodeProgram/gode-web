@@ -1,0 +1,124 @@
+:root {
+  /* Una sola gama: azules noche que se aclaran poco a poco, y el cian como único acento. */
+  --noche: #06142c;
+  --noche-2: #091b39;
+  --noche-3: #0d2347;
+  --linea: #2a456f;
+  --cian: #4cc3f7;
+  --hielo: #e6f2fc;
+  --suave: #b3c9e2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--noche); color: var(--hielo); font: 17px/1.6 'Hanken Grotesk Variable', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; width: 100%; height: auto; }
+h1, h2 { line-height: 1.05; letter-spacing: -0.025em; font-weight: 750; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#contenido:focus { outline: none; }
+.ancho { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.saltar { position: absolute; left: 12px; top: -80px; z-index: 20; padding: 12px 18px; background: var(--cian); color: var(--noche); }
+.saltar:focus { top: 8px; }
+
+/* Cabecera */
+.cabecera { position: sticky; top: 0; z-index: 10; background: var(--noche); border-bottom: 1px solid var(--noche-3); }
+.cabecera nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.cabecera ul { display: flex; gap: clamp(14px, 3vw, 34px); }
+.cabecera a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 550; font-size: clamp(0.94rem, 2.4vw, 1.03rem); white-space: nowrap; }
+.cabecera li a { box-shadow: inset 0 0 0 transparent; }
+.cabecera li a:hover, .cabecera li a[aria-current] { color: var(--cian); }
+.cabecera li a[aria-current] { box-shadow: inset 0 -2px 0 var(--cian); }
+.cabecera .marca { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.marca span { color: var(--cian); }
+
+/* Botones */
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 2px solid var(--cian); border-radius: 10px; background: var(--cian); color: var(--noche); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.boton:hover { background: #7dd5fb; border-color: #7dd5fb; }
+.boton.claro { background: transparent; border-color: var(--linea); color: var(--hielo); }
+.boton.claro:hover { background: var(--noche-3); border-color: var(--cian); }
+.boton:disabled { opacity: 0.6; cursor: progress; }
+
+/* Portada */
+.hero { background: var(--noche); overflow: hidden; }
+.hero > .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(44px, 7vw, 96px); }
+.hero-texto { display: grid; gap: 24px; justify-items: start; }
+.hero-texto > p { font-size: 1.18rem; max-width: 34em; color: var(--suave); }
+.hero .disponible { font-size: 1rem; font-weight: 650; color: var(--cian); }
+.escaparate { position: relative; padding-bottom: 9%; margin-right: calc(-1 * clamp(0px, 5vw, 90px)); }
+.tele { border: 10px solid #020812; border-radius: 14px; background: #0a0e16; box-shadow: 0 26px 50px -18px rgb(2 14 40 / 0.6); }
+.tele img { border-radius: 5px; }
+.movil { border: 7px solid #05080f; border-radius: 30px; background: #0a0f1a; overflow: hidden; box-shadow: 0 22px 44px -14px rgb(2 10 28 / 0.75); }
+.escaparate .movil { position: absolute; left: -5%; bottom: 0; width: 31%; border-width: 5px; border-radius: 22px; }
+
+/* Proyectos */
+.ficha { display: grid; gap: 18px; align-content: start; justify-items: start; }
+.estado { padding: 5px 14px; border-radius: 6px; font-size: 0.95rem; font-weight: 650; background: #14365f; color: #a5e0fc; }
+.entrada { font-size: clamp(1.15rem, 1.8vw, 1.32rem); line-height: 1.45; max-width: 34em; }
+.hechos { display: grid; gap: 10px; }
+.hechos li { position: relative; padding-left: 24px; }
+.hechos li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 9px; height: 9px; border-radius: 50%; background: var(--cian); }
+.nota { font-size: 0.97rem; color: var(--suave); }
+.columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 88px); }
+.flow { background: var(--noche-2); padding-block: clamp(64px, 9vw, 120px); }
+.flow > .ancho { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+.pantallas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 24px); }
+.pantallas figcaption { margin-top: 14px; text-align: center; font-size: 0.97rem; }
+.flow .movil { border-color: var(--linea); border-width: 5px; }
+.naviweb { background: var(--noche-3); padding-block: clamp(64px, 9vw, 120px); }
+.naviweb > .ancho { display: grid; gap: clamp(32px, 5vw, 60px); }
+.naviweb .columnas > div { display: grid; gap: 18px; align-content: start; }
+
+/* Sobre mí */
+.sobre { background: var(--noche-2); padding-block: clamp(64px, 9vw, 120px); }
+.sobre .columnas > div { display: grid; gap: 20px; align-content: start; max-width: 36em; }
+.sobre dl > div { padding-block: 18px; border-bottom: 1px solid var(--linea); }
+.sobre dl > div:first-child { padding-top: 4px; }
+.sobre dt { font-weight: 650; color: var(--cian); }
+.sobre dd { font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
+
+/* Contacto */
+.contacto { background: var(--noche); padding-block: clamp(64px, 9vw, 120px); }
+.contacto .columnas > div { display: grid; gap: 20px; align-content: start; }
+.vias a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.15rem; font-weight: 650; }
+form { display: grid; gap: 8px; padding: clamp(22px, 3.4vw, 40px); border: 1px solid var(--linea); border-radius: 16px; background: var(--noche-2); }
+form label { font-weight: 650; }
+form input, form textarea { width: 100%; min-height: 50px; margin-bottom: 12px; padding: 11px 14px; border: 1.5px solid #5f7fa8; border-radius: 9px; background: var(--noche); color: var(--hielo); font: inherit; resize: vertical; }
+form input:focus-visible, form textarea:focus-visible { outline: 3px solid var(--cian); outline-offset: 1px; }
+form .trampa { position: absolute; left: -9999px; width: 1px; min-height: 0; height: 1px; }
+.aviso { font-size: 0.95rem; margin-bottom: 10px; }
+#form-estado { min-height: 1.6em; font-weight: 600; }
+#form-estado.bien { color: #7be3b0; }
+#form-estado.mal { color: #ff9aa5; }
+
+/* Pie, 404 y privacidad */
+.pie { background: var(--noche); border-top: 1px solid var(--noche-3); color: var(--suave); padding-block: 26px; }
+.pie .ancho, .pie ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; }
+.perdida > .ancho { grid-template-columns: 1fr; gap: 22px; align-content: center; min-height: 68vh; }
+.legal { background: var(--noche); padding-block: clamp(48px, 7vw, 96px); }
+.legal > .ancho { display: grid; gap: 14px; max-width: 720px; }
+.legal h1 { font-size: clamp(2rem, 4.4vw, 3rem); margin-bottom: 8px; }
+.legal h2 { font-size: 1.35rem; letter-spacing: -0.01em; margin-top: 18px; }
+.legal ul { padding-left: 1.2em; list-style: disc; }
+
+@media (max-width: 860px) {
+  .hero > .ancho, .flow > .ancho, .columnas { grid-template-columns: minmax(0, 1fr); }
+  .escaparate { margin: 0; padding-left: 4%; }
+  .escaparate .movil { left: 0; }
+}
+@media (max-width: 600px) {
+  .tele { border-width: 6px; border-radius: 10px; }
+  .escaparate .movil { border-width: 4px; border-radius: 16px; }
+  .pantallas { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 24px; scroll-padding-inline: 20px; }
+  .pantallas li { flex: 0 0 64%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

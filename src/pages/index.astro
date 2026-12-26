@@ -1,22 +1,141 @@
 ---
-import BaseLayout from "../layouts/Layout.astro";
-import Nav from "../components/nav.astro";
-import Hero from "../components/hero.astro";
-import SobreMi from "../components/sobremi.astro";
-import Proyectos from "../components/proyectos.astro";
-import Contacto from "../components/contactos.astro";
-import Footer from "../components/footer.astro";
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { sitio, habilidades, repoNaviweb } from '../data/sitio';
+import flowInicio from '../assets/proyectos/flow-inicio.png';
+import flowNuevo from '../assets/proyectos/flow-nuevo.png';
+import flowExtracto from '../assets/proyectos/flow-extracto.png';
+import flowHuchas from '../assets/proyectos/flow-huchas.png';
+import salon from '../assets/proyectos/naviweb-salon.png';
+import reproductor from '../assets/proyectos/naviweb-reproductor.png';
+
+const pantallas = [
+  { img: flowNuevo, alt: 'Pantalla de Flow para añadir un gasto con teclado numérico, comercio, categoría y cuenta', pie: 'Añadir un gasto' },
+  { img: flowExtracto, alt: 'Extracto mensual de Flow: un diagrama reparte los ingresos entre las categorías de gasto y lo que queda', pie: 'Extracto del mes' },
+  { img: flowHuchas, alt: 'Huchas de Flow: cuatro depósitos que se llenan según el porcentaje ahorrado', pie: 'Huchas de ahorro' },
+];
 ---
 
-<BaseLayout title="Gode | Desarrollador Full Stack">
-	<Nav />
+<Base>
+  <section class="hero" id="inicio">
+    <div class="ancho">
+      <div class="hero-texto">
+        <h1>Hola, soy Gode.<br />Construyo webs y apps de punta a punta.</h1>
+        <p>Desarrollador full stack. Me gustan las interfaces rápidas y accesibles, los backends sólidos y los detalles que se notan.</p>
+        <div class="acciones">
+          <a class="boton" href="#proyectos">Ver proyectos</a>
+          <a class="boton claro" href="#contacto">Hablemos</a>
+        </div>
+        <p class="disponible">Disponible para nuevos proyectos</p>
+      </div>
+      <div class="escaparate">
+        <div class="tele">
+          <Image src={salon} alt="Naviweb: un salón navideño ilustrado con chimenea encendida, árbol y un gato dormido" widths={[480, 800, 1200]} sizes="(max-width: 860px) 90vw, 620px" quality={82} loading="eager" fetchpriority="high" />
+        </div>
+        <div class="movil">
+          <Image src={flowInicio} alt="Flow: pantalla de inicio con el saldo total, las cuentas y los últimos movimientos" loading="eager" quality={88} />
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<main>
-		<Hero />
-		<SobreMi />
-		<Proyectos />
-		<Contacto />
-	</main>
+  <div id="proyectos">
+    <article class="flow">
+      <div class="ancho">
+        <div class="ficha">
+          <h2>Flow</h2>
+          <p class="estado">Proyecto privado</p>
+          <p class="entrada">Mi app de finanzas personales para Android. Reúne cuentas, gastos, presupuestos y ahorro en un solo sitio, sincronizada con su propia versión web.</p>
+          <ul class="hechos">
+            <li>Detecta los pagos con Google Wallet y deja el gasto listo para guardar.</li>
+            <li>Huchas con aportaciones automáticas, objetivos y presupuestos.</li>
+            <li>Extracto mensual con exportación a PDF.</li>
+            <li>Widgets con los próximos cobros y avisos de los pagos automáticos.</li>
+          </ul>
+          <p class="tecnica"><strong>Hecha con</strong> Flutter en el móvil; Astro, Node.js y MySQL en la web y la API.</p>
+          <p class="nota">Su código no es público. Las capturas llevan datos de ejemplo.</p>
+        </div>
+        <ul class="pantallas" tabindex="0" aria-label="Capturas de Flow">
+          {pantallas.map((p) => (
+            <li><figure>
+              <div class="movil"><Image src={p.img} alt={p.alt} quality={88} /></div>
+              <figcaption>{p.pie}</figcaption>
+            </figure></li>
+          ))}
+        </ul>
+      </div>
+    </article>
 
-	<Footer />
-</BaseLayout>
+    <article class="naviweb">
+      <div class="ancho">
+        <div class="tele">
+          <Image src={reproductor} alt="Naviweb reproduciendo un villancico, con los controles de música sobre el salón navideño" widths={[480, 800, 1200, 1600]} sizes="(max-width: 1240px) 92vw, 1180px" quality={82} />
+        </div>
+        <div class="columnas">
+          <div class="ficha">
+            <h2>Naviweb</h2>
+            {repoNaviweb
+              ? <p class="estado"><a href={repoNaviweb} target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a></p>
+              : <p class="estado">Código en GitHub próximamente</p>}
+            <p class="entrada">Un salón navideño animado para la tele, con chimenea, nieve tras la ventana y tu propia música de fondo.</p>
+          </div>
+          <div>
+            <ul class="hechos">
+              <li>Fuego dibujado en tiempo real con WebGL.</li>
+              <li>Reloj en hora y sonido de leña que puedes apagar.</li>
+              <li>Se maneja con el mando de la tele o el teclado.</li>
+              <li>Copias tus MP3 en una carpeta y la lista se crea sola.</li>
+            </ul>
+            <p class="tecnica"><strong>Hecha con</strong> Astro, JavaScript, WebGL y Canvas.</p>
+            {!repoNaviweb && <p class="nota">La versión pública irá sin música, para que cada uno añada la suya.</p>}
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="sobre" id="sobre-mi">
+    <div class="ancho columnas">
+      <div>
+        <h2>Sobre mí</h2>
+        <p class="entrada">Me apasiona transformar ideas en productos digitales que funcionan.</p>
+        <p>Empecé a programar por hobby, con HTML, CSS y JavaScript. Hoy trabajo también con Astro, Python o Flutter, y disfruto tanto resolviendo la lógica del backend como cuidando el último detalle del frontend.</p>
+        <p>Soy autodidacta y siempre busco nuevas formas de mejorar. También he completado un curso de C++ de la OIE.</p>
+      </div>
+      <dl>
+        {habilidades.map((h) => <div><dt>{h.grupo}</dt><dd>{h.lista.join(', ')}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="ancho columnas">
+      <div>
+        <h2>¿Tienes una idea o un proyecto en mente?</h2>
+        <p class="entrada">Escríbeme y lo planeamos juntos.</p>
+        <ul class="vias">
+          <li><a href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
+          <li><a href={sitio.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+      <form id="form-contacto" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={sitio.web3forms} />
+        <input type="hidden" name="subject" value="Nuevo mensaje desde gode.es" />
+        <input class="trampa" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="name" type="text" autocomplete="name" required />
+        <label for="correo">Correo</label>
+        <input id="correo" name="email" type="email" autocomplete="email" required />
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="message" rows="5" required></textarea>
+        <p class="aviso">Usaré tus datos solo para responderte. Más detalles en la <a href="/privacidad/">política de privacidad</a>.</p>
+        <button class="boton" type="submit">Enviar mensaje</button>
+        <p id="form-estado" role="status"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/portada.js';
+</script>
