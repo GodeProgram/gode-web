@@ -3,7 +3,7 @@ export const sitio = {
   titulo: 'Gode | Desarrollador full stack',
   descripcion:
     'Soy Gode, desarrollador full stack. Construyo webs y apps de punta a punta con Astro, Node.js, MySQL, Python y Flutter. Mira mis proyectos y escríbeme.',
-  email: 'gode@gode.es',
+  email: 'godedev26@gmail.com',
   github: 'https://github.com/GodeProgram',
   // Clave pública de Web3Forms: identifica el formulario, no es un secreto.
   web3forms: '959b56ed-2114-4738-9acb-d115bfdf7c54',

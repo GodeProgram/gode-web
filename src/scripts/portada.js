@@ -44,7 +44,7 @@ form.addEventListener('submit', async (e) => {
     estado.textContent = 'Mensaje enviado. Te responderé pronto.';
   } catch {
     estado.className = 'mal';
-    estado.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escríbeme a gode@gode.es.';
+    estado.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escríbeme a godedev26@gmail.com.';
   } finally {
     boton.disabled = false;
   }
