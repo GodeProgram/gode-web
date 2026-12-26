@@ -74,10 +74,9 @@ const pantallas = [
         <div class="columnas">
           <div class="ficha">
             <h2>Naviweb</h2>
-            {repoNaviweb
-              ? <p class="estado"><a href={repoNaviweb} target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a></p>
-              : <p class="estado">Código en GitHub próximamente</p>}
+            <p class="estado">Código abierto</p>
             <p class="entrada">Un salón navideño animado para la tele, con chimenea, nieve tras la ventana y tu propia música de fondo.</p>
+            <a class="boton" href={repoNaviweb} target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a>
           </div>
           <div>
             <ul class="hechos">
@@ -87,7 +86,7 @@ const pantallas = [
               <li>Copias tus MP3 en una carpeta y la lista se crea sola.</li>
             </ul>
             <p class="tecnica"><strong>Hecha con</strong> Astro, JavaScript, WebGL y Canvas.</p>
-            {!repoNaviweb && <p class="nota">La versión pública irá sin música, para que cada uno añada la suya.</p>}
+            <p class="nota">El repositorio no incluye música, para que cada uno añada la suya.</p>
           </div>
         </div>
       </div>

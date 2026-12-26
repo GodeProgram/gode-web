@@ -9,9 +9,7 @@ export const sitio = {
   web3forms: '959b56ed-2114-4738-9acb-d115bfdf7c54',
 };
 
-// Cuando publiques el repositorio de Naviweb, pega aquí su dirección:
-// el aviso «próximamente» se convierte solo en un enlace al código.
-export const repoNaviweb = '';
+export const repoNaviweb = 'https://github.com/GodeProgram/NaviWeb';
 
 export const habilidades = [
   { grupo: 'Frontend', lista: ['HTML y CSS', 'JavaScript', 'Astro'] },
