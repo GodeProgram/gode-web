@@ -1,0 +1,30 @@
+---
+import { servicios } from "../data/servicios";
+---
+
+<section id="servicios" class="banda">
+	<div class="dentro">
+		<h2>¿Qué necesita tu negocio?</h2>
+		<ul class="lista">
+			{servicios.map((s) => (
+				<li>
+					<h3><a href={`/${s.slug}/`}>{s.nombre}</a></h3>
+					<p>{s.resumen}</p>
+					<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.lista { margin-top: 36px; border-top: 2px solid var(--tinta); }
+	li { position: relative; display: grid; grid-template-columns: 1fr 1.25fr 32px; gap: 32px; align-items: center; padding: 32px 0; border-bottom: 2px solid var(--tinta); }
+	h3 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); }
+	h3 a { text-decoration: none; }
+	h3 a::after { content: ""; position: absolute; inset: 0; }
+	li svg { color: var(--azul); transition: transform 0.15s ease; }
+	li:hover h3 { color: var(--azul); }
+	li:hover svg { transform: translateX(6px); }
+	@media (max-width: 760px) { li { grid-template-columns: 1fr 32px; gap: 10px 20px; padding: 26px 0; } li p { grid-row: 2; } }
+</style>

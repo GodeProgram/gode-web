@@ -1,0 +1,96 @@
+---
+// Ilustración interactiva: el mismo local con la web de tres negocios de ejemplo.
+const ejemplos = [
+	{ id: "bar", oficio: "Bar", rotulo: "Bar La Esquina", titular: "Menú del día casero, de lunes a viernes", accion: "Reservar mesa", datos: ["Ver la carta", "Horario", "Cómo llegar"] },
+	{ id: "pelu", oficio: "Peluquería", rotulo: "Peluquería Nuria", titular: "Corte y color con cita, sin esperas", accion: "Pedir cita", datos: ["Servicios", "Precios", "Cómo llegar"] },
+	{ id: "taller", oficio: "Taller", rotulo: "Taller Rueda", titular: "Revisión y neumáticos para tu coche", accion: "Pedir cita", datos: ["Reparaciones", "Horario", "Llamar"] },
+];
+const franjas = Array.from({ length: 11 }, (_, i) => i);
+---
+
+<div class="escaparate" data-nosnippet>
+	{ejemplos.map((e, i) => <input type="radio" name="ejemplo" id={`ej-${e.id}`} class={`r-${e.id}`} checked={i === 0} />)}
+	<div class="local">
+		{ejemplos.map((e) => <p class={`rotulo v-${e.id}`}>{e.rotulo}</p>)}
+		<svg class="toldo" viewBox="0 0 550 78" preserveAspectRatio="none" aria-hidden="true">
+			{franjas.map((n) => (
+				<path d={`M${n * 50} 0h50v54a25 22 0 0 1-50 0z`} fill={n % 2 ? "#ffffff" : "#e2432a"} />
+			))}
+			<path d="M0 0h550v9H0z" fill="#0d1f45" opacity=".18" />
+		</svg>
+		<div class="ventana">
+			{ejemplos.map((e) => (
+				<div class={`web v-${e.id}`}>
+					<p class="direccion">tunegocio.es</p>
+					<div class="portada">
+						<div>
+							<p class="titular">{e.titular}</p>
+							<span class="accion">{e.accion}</span>
+						</div>
+						<svg viewBox="0 0 120 120" aria-hidden="true">
+							{e.id === "bar" && <Fragment>
+								<ellipse cx="54" cy="100" rx="50" ry="9" fill="#0d1f45" opacity=".18" />
+								<path d="M84 50h10a16 16 0 0 1 0 32H80" fill="none" stroke="#fff" stroke-width="9" />
+								<path d="M18 40h70v26a32 32 0 0 1-32 32h-6a32 32 0 0 1-32-32z" fill="#fff" />
+								<path d="M66 40h22v26a32 32 0 0 1-32 32h-4c10-6 14-18 14-32z" fill="#d6dff2" />
+								<ellipse cx="53" cy="40" rx="35" ry="8" fill="#6b3a22" />
+								<path d="M42 26c-6-8 6-10 0-20M62 26c-6-8 6-10 0-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+							</Fragment>}
+							{e.id === "pelu" && <Fragment>
+								<path d="M34 8l34 66M86 8L52 74" stroke="#fff" stroke-width="11" stroke-linecap="round" />
+								<path d="M86 8L52 74" stroke="#d6dff2" stroke-width="11" stroke-linecap="round" />
+								<circle cx="60" cy="58" r="4" fill="#0d1f45" />
+								<circle cx="40" cy="92" r="17" fill="none" stroke="#ffcb2e" stroke-width="9" />
+								<circle cx="80" cy="92" r="17" fill="none" stroke="#ffcb2e" stroke-width="9" />
+							</Fragment>}
+							{e.id === "taller" && <Fragment>
+								<ellipse cx="60" cy="113" rx="48" ry="6" fill="#0d1f45" opacity=".25" />
+								<circle cx="60" cy="60" r="52" fill="#0d1f45" />
+								<circle cx="60" cy="60" r="45" fill="none" stroke="#46557a" stroke-width="4" stroke-dasharray="9 6" />
+								<circle cx="60" cy="60" r="32" fill="#d6dff2" />
+								<path d="M60 32v56M33 51l54 18M87 51L33 69" stroke="#fff" stroke-width="9" />
+								<circle cx="60" cy="60" r="10" fill="#ffcb2e" />
+							</Fragment>}
+						</svg>
+					</div>
+					<ul class="datos">{e.datos.map((d) => <li>{d}</li>)}</ul>
+				</div>
+			))}
+		</div>
+	</div>
+	<div class="acera"></div>
+	<fieldset>
+		<legend>Ejemplos inventados. ¿Cómo quedaría en tu sector?</legend>
+		{ejemplos.map((e) => <label for={`ej-${e.id}`} class={`l-${e.id}`}>{e.oficio}</label>)}
+	</fieldset>
+</div>
+
+<style>
+	.escaparate { position: relative; width: 100%; max-width: 540px; margin: 0 auto; }
+	input { position: absolute; opacity: 0; bottom: 20px; pointer-events: none; }
+	.local { position: relative; margin: 0 14px; padding: 18px 26px 26px; background: linear-gradient(100deg, #fff 60%, #e3eafa); color: var(--tinta); border-radius: 8px 8px 0 0; }
+	.rotulo { font: 700 clamp(1.5rem, 4vw, 2rem)/1.1 var(--font-display); text-align: center; max-width: none; margin-bottom: 14px; }
+	.toldo { display: block; position: relative; z-index: 1; width: calc(100% + 80px); max-width: none; height: 70px; margin: 0 -40px -26px; filter: drop-shadow(0 7px 0 rgb(13 31 69 / 0.2)); }
+	.ventana { background: var(--tinta); padding: 10px; border-radius: 4px; }
+	.web { background: #fff; }
+	.direccion { padding: 26px 14px 8px; font-size: 0.875rem; color: var(--tinta-suave); max-width: none; }
+	.portada { display: grid; grid-template-columns: 1fr 34%; gap: 14px; align-items: center; padding: 22px 18px; color: #fff; min-height: 190px; }
+	.v-bar .portada { background: #b5301b; }
+	.v-pelu .portada { background: #6a2c70; }
+	.v-taller .portada { background: #1c5d73; }
+	.titular { font: 700 clamp(1.2rem, 3.4vw, 1.55rem)/1.12 var(--font-display); }
+	.accion { display: inline-block; margin-top: 14px; padding: 8px 14px; background: #fff; color: var(--tinta); border-radius: 6px; font-size: 0.95rem; font-weight: 600; }
+	.datos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 14px 18px; font-size: 0.9rem; font-weight: 600; }
+	.acera { height: 14px; background: #a9b9de; border-radius: 3px; }
+	fieldset { border: 0; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+	legend { width: 100%; text-align: center; padding: 0 0 10px; font-size: 1rem; }
+	label { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border: 2px solid rgb(255 255 255 / 0.55); border-radius: 10px; font-weight: 600; cursor: pointer; }
+	label:hover { border-color: #fff; }
+
+	.v-bar, .v-pelu, .v-taller { display: none; }
+	.r-bar:checked ~ .local .v-bar, .r-pelu:checked ~ .local .v-pelu, .r-taller:checked ~ .local .v-taller { display: block; }
+	.r-bar:checked ~ fieldset .l-bar, .r-pelu:checked ~ fieldset .l-pelu, .r-taller:checked ~ fieldset .l-taller { background: #fff; color: var(--tinta); border-color: #fff; }
+	.r-bar:focus-visible ~ fieldset .l-bar, .r-pelu:focus-visible ~ fieldset .l-pelu, .r-taller:focus-visible ~ fieldset .l-taller { outline: 3px solid var(--sol); outline-offset: 3px; }
+
+	@media (max-width: 480px) { .local { padding-inline: 14px; } .toldo { width: calc(100% + 56px); margin-inline: -28px; } }
+</style>

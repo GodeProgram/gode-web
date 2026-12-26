@@ -1,87 +1,91 @@
 ---
-const redes = [
-	{ texto: "GitHub →", href: "https://github.com/GodeProgram" },
-	{ texto: "Email →", href: "mailto:gode@gode.es" },
-];
+import { servicios } from "../data/servicios";
+import { sitio } from "../data/sitio";
+
+export interface Props {
+	/** Servicio ya elegido al llegar desde su página */
+	servicio?: string;
+}
+const { servicio } = Astro.props;
 ---
 
-<section id="contacto" class="contacto">
-	<div class="contacto-encabezado">
-		<p class="seccion-numero">03</p>
-		<h2 class="seccion-titulo">Contacto</h2>
-	</div>
-	<div class="contacto-grid">
-		<div class="contacto-info">
-			<p class="contacto-texto">¿Tienes algun idea o proyecto en mente para desarrollar? Escribeme y lo planeamos juntos.</p>
-			<ul class="contacto-redes">
-				{redes.map((red) => (
-					<li><a href={red.href}>{red.texto}</a></li>
-				))}
-			</ul>
+<section id="contacto" class="banda banda-azul">
+	<div class="dentro rejilla">
+		<div>
+			<h2>Cuéntame qué necesitas</h2>
+			<p class="entrada">Con un par de líneas basta: a qué te dedicas y qué te gustaría conseguir. El presupuesto es gratis y sin compromiso.</p>
+			{sitio.whatsapp && <p class="directo"><a class="btn btn-linea" href={`https://wa.me/${sitio.whatsapp}`}>Escribir por WhatsApp</a></p>}
+			<p class="directo">¿Prefieres el correo?<br /><a href={`mailto:${sitio.email}`}>{sitio.email}</a></p>
 		</div>
-		<form class="form-contacto" id="formContacto" action="https://api.web3forms.com/submit" method="POST">
+		<form id="formContacto" action="https://api.web3forms.com/submit" method="POST">
 			<input type="hidden" name="access_key" value="959b56ed-2114-4738-9acb-d115bfdf7c54" />
-			<input type="hidden" name="subject" value="Nuevo mensaje desde gode.es" />
-			<input type="checkbox" name="botcheck" style="display:none" />
+			<input type="hidden" name="subject" value="Nueva petición de presupuesto desde gode.es" />
+			<input type="hidden" name="pagina" value={Astro.url.pathname} />
+			<input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-			<label>Nombre<input type="text" name="name" placeholder="Tu nombre" required /></label>
-			<label>Correo<input type="email" name="email" placeholder="tu@correo.com" required /></label>
-			<label>Mensaje<textarea rows="5" name="message" placeholder="Cuéntame en qué puedo ayudarte" required></textarea></label>
-			<button type="submit" class="btn btn-primario">Enviar mensaje</button>
-			<p class="form-nota" id="formNota"></p>
+			<label for="c-nombre">Nombre</label>
+			<input id="c-nombre" type="text" name="name" autocomplete="name" required />
+			<label for="c-correo">Correo</label>
+			<input id="c-correo" type="email" name="email" autocomplete="email" required />
+			<label for="c-servicio">¿Qué necesitas?</label>
+			<select id="c-servicio" name="servicio">
+				{servicios.map((s) => <option selected={s.nombre === servicio}>{s.nombre}</option>)}
+				<option selected={!servicio}>Aún no lo tengo claro</option>
+			</select>
+			<label for="c-mensaje">Tu negocio y tu idea</label>
+			<textarea id="c-mensaje" rows="5" name="message" required></textarea>
+			<button type="submit" class="btn btn-principal">Pedir presupuesto gratis</button>
+			<p class="nota" id="formNota" role="status"></p>
+			<p class="legal">Usaré tus datos solo para responderte. <a href="/privacidad/">Privacidad</a></p>
 		</form>
 	</div>
 </section>
 
 <script>
+	import { sitio } from "../data/sitio";
+
 	const form = document.getElementById("formContacto") as HTMLFormElement;
 	const nota = document.getElementById("formNota") as HTMLParagraphElement;
+	const boton = form.querySelector("button") as HTMLButtonElement;
+	const fallo = `No se ha podido enviar. Inténtalo de nuevo o escríbeme a ${sitio.email}.`;
 
 	form.addEventListener("submit", async (e) => {
 		e.preventDefault();
-		nota.textContent = "Enviando...";
-
-		const formData = new FormData(form);
-		const object = Object.fromEntries(formData);
-		const json = JSON.stringify(object);
-
+		nota.textContent = "Enviando…";
+		boton.disabled = true;
 		try {
-			const res = await fetch("https://api.web3forms.com/submit", {
+			const res = await fetch(form.action, {
 				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-					Accept: "application/json",
-				},
-				body: json,
+				headers: { "Content-Type": "application/json", Accept: "application/json" },
+				body: JSON.stringify(Object.fromEntries(new FormData(form))),
 			});
-			const result = await res.json();
-
-			if (result.success) {
-				nota.textContent = "¡Mensaje enviado! Te responderé pronto.";
+			const resultado = await res.json();
+			if (resultado.success) {
 				form.reset();
+				nota.textContent = "Mensaje enviado. Te responderé por correo.";
 			} else {
-				nota.textContent = "Hubo un error. Intenta de nuevo o escríbeme por email.";
+				nota.textContent = fallo;
 			}
-		} catch (error) {
-			nota.textContent = "Hubo un error. Intenta de nuevo o escríbeme por email.";
+		} catch {
+			nota.textContent = fallo;
+		} finally {
+			boton.disabled = false;
 		}
 	});
 </script>
 
 <style>
-	.contacto { max-width: var(--section-max); margin: 0 auto; padding: 100px 24px 140px; }
-	.contacto-encabezado { display: flex; align-items: baseline; gap: 14px; margin-bottom: 48px; }
-	.contacto-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
-	.contacto-texto { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin: 0 0 32px; max-width: 420px; }
-	.contacto-redes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-	.contacto-redes a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 1rem; color: var(--text-main); transition: color 0.2s ease, gap 0.2s ease; }
-	.contacto-redes a:hover { color: var(--cyan-300); gap: 12px; }
-	.form-contacto { display: flex; flex-direction: column; gap: 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 32px; }
-	.form-contacto label { display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
-	.form-contacto input, .form-contacto textarea { font-family: var(--font-body); font-size: 0.95rem; color: var(--text-main); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 14px; resize: vertical; transition: border-color 0.2s ease, background 0.2s ease; }
-	.form-contacto input:focus, .form-contacto textarea:focus { outline: none; border-color: var(--cyan-400); background: rgba(255,255,255,0.06); }
-	.form-contacto button { border: none; cursor: pointer; margin-top: 6px; }
-	.form-nota { margin: 0; font-size: 0.85rem; color: var(--cyan-300); min-height: 1.2em; }
-
-	@media (max-width: 800px) { .contacto-grid { grid-template-columns: 1fr; gap: 40px; } }
+	.rejilla { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+	.directo { margin-top: 28px; font-size: 1.15rem; }
+	.directo a:not(.btn) { font-weight: 600; }
+	form { display: grid; background: #fff; color: var(--tinta); padding: clamp(22px, 4vw, 40px); border-radius: 14px; }
+	label { font-weight: 600; margin-bottom: 6px; }
+	input:not([type="hidden"]), select, textarea { width: 100%; min-height: 50px; margin-bottom: 18px; padding: 11px 14px; font: 1rem/1.4 var(--font-body); color: var(--tinta); background: #fff; border: 2px solid #7f8db3; border-radius: 8px; }
+	textarea { resize: vertical; }
+	input:focus, select:focus, textarea:focus { outline: 3px solid var(--sol-hondo); outline-offset: 1px; border-color: var(--azul); }
+	form .trampa { display: none; }
+	button:disabled { opacity: 0.6; cursor: wait; }
+	.nota { min-height: 1.6em; margin-top: 12px; font-weight: 600; }
+	.legal { font-size: 0.95rem; color: var(--tinta-suave); }
+	@media (max-width: 860px) { .rejilla { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 </style>

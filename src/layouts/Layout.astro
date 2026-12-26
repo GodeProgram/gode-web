@@ -1,9 +1,50 @@
 ---
+import { Font } from "astro:assets";
+import Nav from "../components/nav.astro";
+import Footer from "../components/footer.astro";
+import { sitio } from "../data/sitio";
+import "../styles/global.css";
+
 export interface Props {
-	title?: string;
+	titulo: string;
+	descripcion: string;
+	/** Datos estructurados propios de la página (schema.org) */
+	datos?: Record<string, unknown>[];
+	noindex?: boolean;
 }
 
-const { title = "Gode | Desarrollador Full Stack" } = Astro.props;
+const { titulo, descripcion, datos = [], noindex = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const imagen = new URL("/og.png", Astro.site).href;
+
+const grafo = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebSite",
+			"@id": `${sitio.url}/#web`,
+			url: `${sitio.url}/`,
+			name: sitio.nombre,
+			inLanguage: "es-ES",
+			publisher: { "@id": `${sitio.url}/#negocio` },
+		},
+		{
+			"@type": "ProfessionalService",
+			"@id": `${sitio.url}/#negocio`,
+			name: sitio.nombre,
+			url: `${sitio.url}/`,
+			email: sitio.email,
+			logo: `${sitio.url}/logo.png`,
+			image: imagen,
+			description: "Diseño y desarrollo de páginas web para autónomos y pequeños negocios.",
+			areaServed: { "@type": "Country", name: "España" },
+			sameAs: [sitio.github],
+		},
+		...datos,
+	],
+};
+// Evita que un "</script>" dentro de un texto cierre la etiqueta.
+const jsonLd = JSON.stringify(grafo).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -11,67 +52,42 @@ const { title = "Gode | Desarrollador Full Stack" } = Astro.props;
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>{title}</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="shortcut icon" href="/public/logo.png" type="image/x-icon">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+	<title>{titulo}</title>
+	<meta name="description" content={descripcion} />
+	{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonica} />}
+
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:site_name" content={sitio.nombre} />
+	<meta property="og:title" content={titulo} />
+	<meta property="og:description" content={descripcion} />
+	<meta property="og:url" content={canonica} />
+	<meta property="og:image" content={imagen} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Gode: páginas web para pequeños negocios" />
+	<meta name="twitter:card" content="summary_large_image" />
+
+	<link rel="icon" href="/favicon.ico" sizes="48x48" />
+	<link rel="icon" href="/logo.png" type="image/png" sizes="512x512" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta name="theme-color" content="#1746b0" />
+
+	<Font cssVariable="--font-display" preload />
+	<Font cssVariable="--font-body" preload />
+	<script is:inline type="application/ld+json" set:html={jsonLd} />
 </head>
 <body>
-	<div class="fondo" aria-hidden="true">
-		<div class="grid-tecnico"></div>
-		<div class="halo halo-1"></div>
-		<div class="halo halo-2"></div>
-		<div class="halo halo-3"></div>
-	</div>
-
-	<slot />
-
-	<style is:global>
-		:root {
-			--navy-950: #050d1c;
-			--navy-900: #0a1f3d;
-			--blue-800: #15458b;
-			--blue-600: #1f63c4;
-			--cyan-400: #00aff5;
-			--cyan-300: #5fd4ff;
-			--ice-100: #cfe9ff;
-			--ice-50: #f8fbff;
-			--text-main: var(--ice-50);
-			--text-muted: #9fc0e8;
-			--font-display: "Space Grotesk", system-ui, sans-serif;
-			--font-body: "Inter", system-ui, sans-serif;
-			--font-mono: "JetBrains Mono", monospace;
-			--section-max: 1100px;
-			--radius-lg: 24px;
-			--radius-md: 16px;
-			color-scheme: dark;
-		}
-		* { box-sizing: border-box; }
-		html, body { margin: 0; padding: 0; width: 100%; background: var(--navy-950); color: var(--text-main); scroll-behavior: smooth; }
-		body { font-family: var(--font-body); line-height: 1.5; overflow-x: hidden; }
-		h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01em; }
-		a { color: inherit; }
-		::selection { background: var(--cyan-400); color: var(--navy-950); }
-
-		/* Fondo */
-		.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse at top, var(--navy-900) 0%, var(--navy-950) 65%); }
-		.grid-tecnico { position: absolute; inset: -2px; background-image: linear-gradient(to right, rgba(95,212,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(95,212,255,0.06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 30%, transparent 75%); }
-		.halo { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; }
-		.halo-1 { width: 520px; height: 520px; background: var(--cyan-400); top: -180px; left: -120px; opacity: 0.18; }
-		.halo-2 { width: 600px; height: 600px; background: var(--blue-600); top: 30%; right: -200px; opacity: 0.22; }
-		.halo-3 { width: 480px; height: 480px; background: var(--blue-800); bottom: -200px; left: 20%; opacity: 0.28; }
-
-		/* Secciones generales */
-		.seccion-numero { font-family: var(--font-mono); color: var(--cyan-400); font-size: 0.9rem; margin: 0; }
-		.seccion-titulo { font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--text-main); }
-
-		/* Botones (compartidos entre Hero y Contacto) */
-		.btn { display: inline-flex; align-items: center; padding: 13px 26px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
-		.btn-primario { background: linear-gradient(135deg, var(--cyan-400), var(--blue-600)); color: #04111f; box-shadow: 0 8px 24px rgba(0,175,245,0.25); }
-		.btn-primario:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,175,245,0.35); }
-		.btn-secundario { background: rgba(255,255,255,0.04); color: var(--text-main); border: 1px solid rgba(255,255,255,0.18); }
-		.btn-secundario:hover { background: rgba(255,255,255,0.09); transform: translateY(-2px); }
-	</style>
+	<a class="saltar" href="#contenido">Saltar al contenido</a>
+	<Nav />
+	<main id="contenido">
+		<slot />
+	</main>
+	<Footer />
 </body>
 </html>
+
+<style>
+	.saltar { position: absolute; left: 16px; top: -80px; z-index: 20; background: var(--sol); color: var(--tinta); padding: 12px 18px; border-radius: 8px; font-weight: 600; }
+	.saltar:focus { top: 12px; }
+</style>

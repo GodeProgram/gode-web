@@ -1,0 +1,31 @@
+---
+const pasos = [
+	{ titulo: "Me cuentas tu negocio", texto: "Qué ofreces, a quién y qué te gustaría conseguir. No hace falta saber nada de informática." },
+	{ titulo: "Recibes un presupuesto", texto: "Con lo que incluye, el precio y el plazo por escrito. Si no te encaja, no pasa nada." },
+	{ titulo: "La diseño y la revisas", texto: "Ves la web antes de publicarla y me dices qué cambiarías." },
+	{ titulo: "La publicamos", texto: "La dejo funcionando en tu dominio y lista para que Google la encuentre." },
+];
+---
+
+<section id="como-trabajo" class="banda">
+	<div class="dentro">
+		<h2>De la primera charla a la web publicada</h2>
+		<ol>
+			{pasos.map((p, i) => <li><span aria-hidden="true">{i + 1}</span><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}
+		</ol>
+	</div>
+</section>
+
+<style>
+	ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 44px; }
+	li { position: relative; }
+	li:not(:last-child)::before { content: ""; position: absolute; left: 48px; right: -32px; top: 23px; height: 3px; background: var(--linea); }
+	span { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; background: var(--azul); color: #fff; border-radius: 50%; font: 700 1.4rem/1 var(--font-display); }
+	li p { margin-top: 8px; color: var(--tinta-suave); }
+	@media (max-width: 860px) {
+		ol { grid-template-columns: 1fr; gap: 28px; }
+		li { padding-left: 68px; min-height: 48px; }
+		span { position: absolute; left: 0; top: 0; }
+		li:not(:last-child)::before { left: 23px; right: auto; top: 48px; bottom: -28px; width: 3px; height: auto; }
+	}
+</style>

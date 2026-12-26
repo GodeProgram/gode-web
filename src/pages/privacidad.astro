@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { sitio } from "../data/sitio";
+---
+
+<Layout titulo="Privacidad | Gode" descripcion="Qué datos recoge el formulario de gode.es y para qué se usan." noindex>
+	<article class="banda">
+		<div class="dentro">
+			<h1>Privacidad</h1>
+			<h2>Qué datos recojo</h2>
+			<p>Los que escribes en el formulario de contacto: nombre, correo, servicio que te interesa y mensaje, junto con la página desde la que lo envías.</p>
+			<h2>Para qué los uso</h2>
+			<p>Solo para responderte y preparar el presupuesto que pides. No los vendo ni los uso para enviarte publicidad.</p>
+			<h2>Quién los recibe</h2>
+			<p>El responsable es Gode. El formulario se envía mediante <a href="https://web3forms.com/privacy">Web3Forms</a>, que me hace llegar tu mensaje por correo, y la web está alojada en <a href="https://vercel.com/legal/privacy-policy">Vercel</a>.</p>
+			<h2>Tus derechos</h2>
+			<p>Puedes pedir acceder a tus datos, corregirlos, borrarlos, limitar su uso u oponerte a él escribiendo a <a href={`mailto:${sitio.email}`}>{sitio.email}</a>. También puedes reclamar ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
+			<h2>Cookies</h2>
+			<p>Esta web no usa cookies de publicidad ni de analítica.</p>
+		</div>
+	</article>
+</Layout>
+
+<style>
+	h2 { font-size: 1.5rem; margin: 36px 0 8px; }
+</style>

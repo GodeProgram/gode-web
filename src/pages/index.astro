@@ -1,22 +1,33 @@
 ---
-import BaseLayout from "../layouts/Layout.astro";
-import Nav from "../components/nav.astro";
+import Layout from "../layouts/Layout.astro";
 import Hero from "../components/hero.astro";
-import SobreMi from "../components/sobremi.astro";
+import Servicios from "../components/servicios.astro";
+import Incluye from "../components/incluye.astro";
+import Proceso from "../components/proceso.astro";
 import Proyectos from "../components/proyectos.astro";
+import SobreMi from "../components/sobremi.astro";
+import Preguntas from "../components/preguntas.astro";
 import Contacto from "../components/contactos.astro";
-import Footer from "../components/footer.astro";
+
+const preguntas = [
+	{ p: "¿Cuánto cuesta una página web?", r: "Depende sobre todo de cuántas páginas tenga, de si ya cuentas con textos y fotos y de si necesita funciones especiales, como reservas. Cuéntame tu caso y te preparo un presupuesto gratis y cerrado antes de empezar." },
+	{ p: "¿Cuánto se tarda en tener la web lista?", r: "Una web sencilla se termina mucho antes que una herramienta a medida, y también influye lo rápido que tengamos textos y fotos. El plazo concreto va por escrito en el presupuesto." },
+	{ p: "¿Saldré el primero en Google?", r: "Nadie puede garantizarlo de forma honesta. Lo que sí hago es entregarte una web que Google pueda leer bien y que responda a lo que buscan tus clientes. A partir de ahí influyen tu competencia, tu zona, tus reseñas y el tiempo." },
+	{ p: "¿Trabajas con negocios de mi ciudad?", r: "Sí, trabajo en remoto con negocios de toda España. Lo hablamos todo por correo o por videollamada." },
+	{ p: "¿Y si no tengo textos ni fotos?", r: "No es un problema para empezar. Partimos de lo que me cuentes sobre tu negocio y te digo qué fotos merece la pena hacer, aunque sea con el móvil." },
+];
 ---
 
-<BaseLayout title="Gode | Desarrollador Full Stack">
-	<Nav />
-
-	<main>
-		<Hero />
-		<SobreMi />
-		<Proyectos />
-		<Contacto />
-	</main>
-
-	<Footer />
-</BaseLayout>
+<Layout
+	titulo="Páginas web para pequeños negocios y autónomos | Gode"
+	descripcion="Diseño páginas web para pequeños negocios y autónomos de toda España: rápidas, claras y preparadas para Google. Trato directo y presupuesto gratis."
+>
+	<Hero />
+	<Servicios />
+	<Incluye />
+	<Proceso />
+	<Proyectos />
+	<SobreMi />
+	<Preguntas preguntas={preguntas} />
+	<Contacto />
+</Layout>

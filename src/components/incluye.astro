@@ -1,0 +1,25 @@
+---
+const puntos = [
+	{ titulo: "Se ve bien en el móvil", texto: "Se diseña primero para la pantalla pequeña, donde te busca buena parte de tus clientes." },
+	{ titulo: "Carga rápido", texto: "Páginas ligeras, sin animaciones pesadas ni complementos que no aportan." },
+	{ titulo: "Google la entiende", texto: "Títulos, descripciones, estructura y mapa del sitio, listos desde el primer día." },
+	{ titulo: "Invita a escribirte", texto: "Cada página deja claro cuál es el siguiente paso: llamar, reservar o pedir presupuesto." },
+];
+---
+
+<section class="banda banda-sol">
+	<div class="dentro rejilla">
+		<h2>Lo que cuido en todas las webs</h2>
+		<ul>
+			{puntos.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.rejilla { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 48px; }
+	ul { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 40px; }
+	li p { margin-top: 8px; }
+	@media (max-width: 860px) { .rejilla { grid-template-columns: 1fr; gap: 32px; } }
+	@media (max-width: 560px) { ul { grid-template-columns: 1fr; gap: 26px; } }
+</style>

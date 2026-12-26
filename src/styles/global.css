@@ -1,0 +1,43 @@
+:root {
+	--azul: #1746b0;
+	--azul-hondo: #0f2f7d;
+	--tinta: #0d1f45;
+	--tinta-suave: #46557a;
+	--blanco: #ffffff;
+	--linea: #ccd6ec;
+	--sol: #ffcb2e;
+	--sol-hondo: #f5b800;
+	--toldo: #e2432a;
+	--ancho: 1180px;
+	--margen: max(20px, 5vw);
+	color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--blanco); color: var(--tinta); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.85rem, 3.6vw, 2.7rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+p { margin: 0; max-width: 62ch; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--sol-hondo); outline-offset: 3px; border-radius: 4px; }
+
+.banda { padding: clamp(64px, 8vw, 112px) var(--margen); }
+.dentro { max-width: var(--ancho); margin: 0 auto; }
+.banda-azul { background: var(--azul); color: var(--blanco); }
+.banda-sol { background: var(--sol); }
+.entrada { margin-top: 18px; font-size: 1.15rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border: 2px solid transparent; border-radius: 10px; font: 600 1.05rem/1.2 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color 0.15s ease; }
+.btn-principal { background: var(--sol); color: var(--tinta); }
+.btn-principal:hover { background: var(--sol-hondo); }
+.btn-linea { border-color: currentColor; }
+.btn-linea:hover { background: rgb(255 255 255 / 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { transition: none !important; animation: none !important; }
+}

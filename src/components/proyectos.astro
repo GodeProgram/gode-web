@@ -1,52 +1,44 @@
 ---
-import ProyectoCard from "./proyecto-card.astro";
+import { Image } from "astro:assets";
+import forjacraft from "../assets/forjacraft.png";
 
 const proyectos = [
 	{
-		inicial: "TPT",
-		titulo: "La Tabla Periódica",
-		descripcion: "Mi primer proyecto, un proyecto bastante simple que muestra la tabla periódica de los elementos químicos de forma interactiva con toda la información correspondiente a cada elemento.",
-		stack: ["HTML", "JavaScript", "CSS"],
-        demoHref: "https://latablaperiodica.gode.es/",
-        codigoHref: "https://github.com/GodeProgram/latablaperiodica-original",
-	},
-	{
-		inicial: "PG",
-		titulo: "Generador de contraseñas",
-		descripcion: "Un proyecto también bastante simple que genera contraseñas aleatorias según las preferencias del usuario.",
-		stack: ["HTML", "JavaScript", "CSS"],
-        demoHref: "https://password-generator.gode.es/",
-        codigoHref: "https://github.com/GodeProgram/generator-passwords",
+		titulo: "ForjaCraft",
+		descripcion: "Web de mi propio servicio de montaje de servidores de Minecraft a medida. Explica qué se ofrece, cómo funciona y lleva directamente al contacto.",
+		detalle: "Diseño y desarrollo con Astro",
+		imagen: forjacraft,
+		alt: "Página de inicio de ForjaCraft, servicio de montaje de servidores de Minecraft",
+		href: "https://forjacraft.gode.es/",
 	},
 ];
 ---
 
-<section id="proyectos" class="proyectos">
-	<div class="proyectos-encabezado">
-		<p class="seccion-numero">02</p>
-		<h2 class="seccion-titulo">Mis proyectos</h2>
-	</div>
-	<p class="proyectos-intro">Mi pequeña colección de proyectos</p>
-	<div class="proyectos-grid">
-		{proyectos.map((proyecto) => (
-			<ProyectoCard
-				inicial={proyecto.inicial}
-				titulo={proyecto.titulo}
-				descripcion={proyecto.descripcion}
-				stack={proyecto.stack}
-                demoHref={proyecto.demoHref}
-                codigoHref={proyecto.codigoHref}
-			/>
+<section id="proyectos" class="banda">
+	<div class="dentro">
+		<h2>Un proyecto publicado</h2>
+		{proyectos.map((p) => (
+			<article>
+				<a href={p.href}><Image src={p.imagen} alt={p.alt} widths={[480, 760, 1280]} sizes="(max-width: 860px) 90vw, 700px" /></a>
+				<div>
+					<h3>{p.titulo}</h3>
+					<p>{p.descripcion}</p>
+					<p class="detalle">{p.detalle}</p>
+					<a class="visitar" href={p.href}>Visitar {p.titulo}</a>
+				</div>
+			</article>
 		))}
 	</div>
 </section>
 
 <style>
-	.proyectos { max-width: var(--section-max); margin: 0 auto; padding: 100px 24px; }
-	.proyectos-encabezado { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
-	.proyectos-intro { color: var(--text-muted); max-width: 560px; margin: 0 0 48px; line-height: 1.6; }
-	.proyectos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-
-	@media (max-width: 980px) { .proyectos-grid { grid-template-columns: repeat(2, 1fr); } }
-	@media (max-width: 680px) { .proyectos-grid { grid-template-columns: 1fr; } }
+	.banda { padding-top: 0; }
+	article { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; margin-top: 36px; }
+	article + article { margin-top: 64px; }
+	img { display: block; width: 100%; height: auto; border-radius: 12px; }
+	h3 { font-size: 1.85rem; }
+	p { margin-top: 12px; }
+	.detalle { color: var(--tinta-suave); }
+	.visitar { display: inline-block; margin-top: 12px; padding: 8px 0; color: var(--azul); font-weight: 600; }
+	@media (max-width: 860px) { article { grid-template-columns: 1fr; gap: 24px; } }
 </style>
